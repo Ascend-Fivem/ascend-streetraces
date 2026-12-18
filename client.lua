@@ -1,4 +1,4 @@
-local QBCore = exports['ascend-base']:GetCoreObject({ 'Functions' })
+local Ascend = exports['ascend-base']:GetCoreObject({ 'Functions' })
 local Races = {}
 local InRace = false
 local RaceId = 0
@@ -31,7 +31,7 @@ CreateThread(function()
                         if #(pos - vector3(Races[k].startx, Races[k].starty, Races[k].startz)) < 15.0 and not Races[k].started then
                             DrawText3Ds(Races[k].startx, Races[k].starty, Races[k].startz, '[~g~H~w~] To Join The Race (~g~' .. Config.Currency .. Races[k].amount .. ',-~w~)')
                             if IsControlJustReleased(0, 74) then
-                                TriggerServerEvent('qb-streetraces:JoinRace', k)
+                                TriggerServerEvent('ascend-streetraces:JoinRace', k)
                             end
                         end
                     end
@@ -48,7 +48,7 @@ CreateThread(function()
                 if #(pos - vector3(Races[RaceId].endx, Races[RaceId].endy, pos.z)) < 250.0 and Races[RaceId].started then
                     DrawText3Ds(Races[RaceId].endx, Races[RaceId].endy, pos.z + 0.98, 'FINISH')
                     if #(pos - vector3(Races[RaceId].endx, Races[RaceId].endy, pos.z)) < 15.0 then
-                        TriggerServerEvent('qb-streetraces:RaceWon', RaceId)
+                        TriggerServerEvent('ascend-streetraces:RaceWon', RaceId)
                         InRace = false
                     end
                 end
@@ -57,7 +57,7 @@ CreateThread(function()
     end
 end)
 
-RegisterNetEvent('qb-streetraces:StartRace', function(race)
+RegisterNetEvent('ascend-streetraces:StartRace', function(race)
     if RaceId ~= 0 and RaceId == race then
         SetNewWaypoint(Races[RaceId].endx, Races[RaceId].endy)
         InRace = true
@@ -68,15 +68,15 @@ RegisterNetEvent('qb-streetraces:StartRace', function(race)
     end
 end)
 
-RegisterNetEvent('qb-streetraces:RaceDone', function(race, winner)
+RegisterNetEvent('ascend-streetraces:RaceDone', function(race, winner)
     if RaceId ~= 0 and RaceId == race then
         RaceId = 0
         InRace = false
-        QBCore.Functions.Notify('Race Is Over! The Winner Is ' .. winner .. '!')
+        Ascend.Functions.Notify('Race Is Over! The Winner Is ' .. winner .. '!')
     end
 end)
 
-RegisterNetEvent('qb-streetraces:StopRace', function()
+RegisterNetEvent('ascend-streetraces:StopRace', function()
     RaceId = 0
     InRace = false
     SendNUIMessage({
@@ -86,7 +86,7 @@ end)
 
 
 
-RegisterNetEvent('qb-streetraces:CreateRace', function(amount)
+RegisterNetEvent('ascend-streetraces:CreateRace', function(amount)
     local pos = GetEntityCoords(PlayerPedId(), true)
     local WaypointHandle = GetFirstBlipInfoId(8)
     if DoesBlipExist(WaypointHandle) then
@@ -105,20 +105,20 @@ RegisterNetEvent('qb-streetraces:CreateRace', function(amount)
                 pot = amount,
                 joined = {}
             }
-            TriggerServerEvent('qb-streetraces:NewRace', race)
+            TriggerServerEvent('ascend-streetraces:NewRace', race)
         else
-            QBCore.Functions.Notify('End Position Is Too Close', 'error')
+            Ascend.Functions.Notify('End Position Is Too Close', 'error')
         end
     else
-        QBCore.Functions.Notify('You Need To Drop A Marker', 'error')
+        Ascend.Functions.Notify('You Need To Drop A Marker', 'error')
     end
 end)
 
-RegisterNetEvent('qb-streetraces:SetRace', function(RaceTable)
+RegisterNetEvent('ascend-streetraces:SetRace', function(RaceTable)
     Races = RaceTable
 end)
 
-RegisterNetEvent('qb-streetraces:SetRaceId', function(race)
+RegisterNetEvent('ascend-streetraces:SetRaceId', function(race)
     RaceId = race
     SetNewWaypoint(Races[RaceId].endx, Races[RaceId].endy)
     SendNUIMessage({
@@ -126,7 +126,7 @@ RegisterNetEvent('qb-streetraces:SetRaceId', function(race)
     });
 end)
 
-RegisterNetEvent('qb-streetraces:UpdateRaceInfo', function(racers, prizepool)
+RegisterNetEvent('ascend-streetraces:UpdateRaceInfo', function(racers, prizepool)
     SendNUIMessage({
         action = 'UPDATE_RACE_INFO',
         racers = racers,
