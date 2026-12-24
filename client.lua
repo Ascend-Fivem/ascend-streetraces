@@ -1,4 +1,4 @@
-local Ascend = exports['ascend-base']:GetCoreObject({ 'Functions' })
+local QBCore = exports['ascend-base']:GetCoreObject({ 'Functions' })
 local Races = {}
 local InRace = false
 local RaceId = 0
@@ -72,7 +72,7 @@ RegisterNetEvent('ascend-streetraces:RaceDone', function(race, winner)
     if RaceId ~= 0 and RaceId == race then
         RaceId = 0
         InRace = false
-        Ascend.Functions.Notify('Race Is Over! The Winner Is ' .. winner .. '!')
+        QBCore.Functions.Notify('Race Is Over! The Winner Is ' .. winner .. '!')
     end
 end)
 
@@ -107,10 +107,10 @@ RegisterNetEvent('ascend-streetraces:CreateRace', function(amount)
             }
             TriggerServerEvent('ascend-streetraces:NewRace', race)
         else
-            Ascend.Functions.Notify('End Position Is Too Close', 'error')
+            QBCore.Functions.Notify('End Position Is Too Close', 'error')
         end
     else
-        Ascend.Functions.Notify('You Need To Drop A Marker', 'error')
+        QBCore.Functions.Notify('You Need To Drop A Marker', 'error')
     end
 end)
 
